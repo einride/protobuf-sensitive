@@ -1,6 +1,6 @@
 module go.einride.tech/protobuf-sensitive
 
-go 1.26.11
+go 1.26.12
 
 require (
 	google.golang.org/protobuf v1.36.12

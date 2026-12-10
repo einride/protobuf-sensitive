@@ -10,6 +10,7 @@ import (
 	"go.einride.tech/sage/tools/sggo"
 	"go.einride.tech/sage/tools/sggolangcilintv2"
 	"go.einride.tech/sage/tools/sggolicenses"
+	"go.einride.tech/sage/tools/sggovulncheck"
 )
 
 func main() {
@@ -87,4 +88,11 @@ func BufGenerate(ctx context.Context) error {
 func GoTest(ctx context.Context) error {
 	sg.Logger(ctx).Println("running Go tests...")
 	return sggo.TestCommand(ctx).Run()
+}
+
+// GoVulnCheck runs govulncheck in every Go module of the repo. It is not part
+// of the default target, so a vulnerability without a fix does not block merging.
+func GoVulnCheck(ctx context.Context) error {
+	sg.Logger(ctx).Println("checking Go modules for vulnerabilities...")
+	return sggovulncheck.RunAll(ctx)
 }
